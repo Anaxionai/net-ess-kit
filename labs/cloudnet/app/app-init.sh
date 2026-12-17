@@ -5,6 +5,8 @@
 # It writes app.py (a copy of app/app.py, below) to /opt/cloudnet/app.py and runs it as the
 # systemd service cloudnet-app on port 8080. It needs no internet: Amazon Linux 2023 already
 # has python3, and the app uses only Python's standard library.
+# On the kit's local cloud a server is a container with no systemd: the last lines start the
+# app directly there, and install nftables for your rules file.
 # Keep this file with LF line endings. If you change app.py, copy it in here too.
 set -euo pipefail
 
@@ -88,6 +90,8 @@ if __name__ == "__main__":
     ThreadingHTTPServer(("0.0.0.0", PORT), Handler).serve_forever()
 APPPY
 
+if [ -d /run/systemd/system ]; then
+# A real server (AWS): systemd keeps the app running and starts it again after a reboot.
 cat > /etc/systemd/system/cloudnet-app.service <<'UNIT'
 [Unit]
 Description=CloudNet app on port 8080
@@ -106,3 +110,14 @@ UNIT
 
 systemctl daemon-reload
 systemctl enable --now cloudnet-app
+else
+  # The local cloud: no systemd. Install nftables for cloudnet/local/app-nftables.conf,
+  # then start the app unless it already answers, and keep its process ID in a file.
+  # Stop the app:   kill $(cat /run/cloudnet-app.pid)
+  # Start it again: bash /var/lib/user-data.sh
+  command -v nft > /dev/null || dnf install -y -q nftables || echo "nftables is not installed"
+  if ! curl -s -m 2 -o /dev/null http://localhost:8080/healthz; then
+    nohup /usr/bin/python3 /opt/cloudnet/app.py >> /var/log/cloudnet-app.log 2>&1 < /dev/null &
+    echo $! > /run/cloudnet-app.pid
+  fi
+fi

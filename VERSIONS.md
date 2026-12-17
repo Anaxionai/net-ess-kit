@@ -58,21 +58,27 @@ Built by `labs/labnet/compose.yml` from `labs/labnet/images/`.
 
 Every LabNet image has `ip`, `ss`, `ping`, `dig`, `curl`, `nc` (OpenBSD), `tcpdump`, `nft`, `openssl` and `ps`.
 
-## P3 CloudNet and AWS
+## P3 CloudNet: the local cloud
+
+P3 runs on a free local cloud. **Checked on 17 December 2026**: all of CloudNet was built, tested and destroyed on it with these versions (the AWS CLI and OpenTofu ran from their official container images, `amazon/aws-cli:2.42.3` and `ghcr.io/opentofu/opentofu:1.13.10`).
 
 | Tool | Version | Kind | Source and notes |
 |---|---|---|---|
-| AWS CLI v2 | 2.42.2 | course version | github.com/aws/aws-cli (v2 changelog) and winget `Amazon.AWSCLI`. **2.32.0 or newer** is needed for `aws login` |
+| Local cloud (Floci) | `floci/floci:2.5.0` | pinned | Docker Hub and floci.io; MIT licence, no account and no auth token. Tested: EC2 (VPC, subnets, route tables, security groups, network ACLs, instances as containers, Elastic IP, VPC endpoints, prefix lists), ELBv2 with real health checks, IAM, STS, SSM parameters and Budgets. It stores security groups, network ACLs and endpoints but does not filter or carry traffic with them |
+| Server image on the local cloud | `public.ecr.aws/amazonlinux/amazonlinux:2023` | course version | Floci starts it for every instance; nftables 1.0.4 from its packages |
+| cloudflared | the newest | — | `winget install --id Cloudflare.cloudflared`; a quick tunnel needs no account (developers.cloudflare.com, Quick Tunnels) |
+| AWS CLI v2 | 2.42.2 | course version | github.com/aws/aws-cli (v2 changelog) and winget `Amazon.AWSCLI`. 2.13 or newer reads `endpoint_url` from a profile. **2.32.0 or newer** is needed for `aws login` (optional AWS path only) |
 | OpenTofu | 1.13.9 | course version | github.com/opentofu/opentofu/releases and winget `OpenTofu.Tofu`. Install it with `winget install --exact --id=OpenTofu.Tofu --version 1.13.9`. 1.13.10 came out on 23 November 2026 and was not in winget yet on 24 November; either works. The kit's files need 1.10 or newer |
 | AWS provider (`hashicorp/aws`) | 6.74.0 (23 November 2026) | pinned (`~> 6.74.0`) | registry.terraform.io; `tofu init` installs it. `tofu validate` of the kit's skeleton passed with it on 24 November 2026 |
-| Server operating system | Amazon Linux 2023 | course version | The SSM parameter `/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64`; its `python3` is 3.9 (3.9.25 tested), which the CloudNet app supports |
-| Caddy on the web server | `caddy:2` (now 2.11.9) | course version | Docker Hub; `app/web-init.sh` runs it |
-| Instance type | `t3.micro` | course version | On the Free plan's instance list |
+| Server operating system | Amazon Linux 2023 | course version | On AWS: the SSM parameter `/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64`; its `python3` is 3.9 (3.9.25 tested), which the CloudNet app supports |
+| Caddy on the web server | 2.11.9 | course version | `app/web-init.sh` runs it: the release file from github.com/caddyserver/caddy on the local cloud (pinned), the Docker image `caddy:2` on AWS |
+| Instance type | `t3.micro` | course version | On the AWS Free plan's instance list; the local cloud accepts it |
 | Region | Asia Pacific (Mumbai) `ap-south-1` | pinned | |
 
 ## Names and certificates
 
 | Service | Notes |
 |---|---|
-| DuckDNS | duckdns.org: a free name under `duckdns.org`, A, AAAA and TXT records only |
-| Let's Encrypt, through Caddy | At most 5 certificates for the same name every 7 days; never delete Caddy's `/data` volume to "retry" |
+| Cloudflare quick tunnel | A temporary `trycloudflare.com` name with HTTPS, for tests only: no uptime promise, a new address every time (P3 task 18) |
+| DuckDNS (optional AWS path) | duckdns.org: a free name under `duckdns.org`, A, AAAA and TXT records only |
+| Let's Encrypt, through Caddy (optional AWS path) | At most 5 certificates for the same name every 7 days; never delete Caddy's `/data` volume to "retry" |

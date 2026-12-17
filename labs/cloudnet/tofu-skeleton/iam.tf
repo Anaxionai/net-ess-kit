@@ -1,5 +1,6 @@
-# An instance role so you can open a shell on every server with Session Manager:
-# no SSH, no port 22 and no key pair. Every aws_instance uses the instance profile below.
+# An instance role for every server. On AWS it lets Session Manager open a shell: no SSH,
+# no port 22 and no key pair. (On the local cloud, local/server.sh opens the shell.)
+# Every aws_instance uses the instance profile below.
 
 data "aws_iam_policy_document" "ec2_assume" {
   statement {

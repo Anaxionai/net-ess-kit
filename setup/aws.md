@@ -1,8 +1,10 @@
-# Set up your AWS account (P3)
+# Optional: set up a real AWS account (P3)
 
-P3 CloudNet builds a real network on AWS, in Mumbai (`ap-south-1`), with OpenTofu. This guide sets up the account safely **before** anything is built: the Free plan, MFA, an IAM user for daily work, a CLI sign-in with no stored keys, and a budget alarm. It ends with the teardown rule.
+> **You never need this page to pass.** P3's path is free: the local cloud on your laptop ([`local-cloud.md`](local-cloud.md)). A real account earns no extra marks. **AWS may ask for a payment card** when you sign up. No card, or the card is refused? Use the free path, and do not borrow a card.
 
-Do Parts 1 to 5 in P3 task 7, in order. Part 6 is the rule for every day after that. Run `aws` and `tofu` in **Git Bash**.
+This guide is for a student who chooses to build CloudNet on a real AWS account, in Mumbai (`ap-south-1`): [`labs/cloudnet/AWS-OPTIONAL.md`](../labs/cloudnet/AWS-OPTIONAL.md) says what changes in each task. It sets up the account safely **before** anything is built: the Free plan, MFA, an IAM user for daily work, a CLI sign-in with no stored keys, and a budget alarm. It ends with the teardown rule. Everyone reads Parts 2 to 4 in P3's account security card, because every real cloud account starts this way.
+
+Do Parts 1 to 5 in P3 task 7, in order, in place of `local-cloud.md`. Part 6 is the rule for every day after that. Run `aws` and `tofu` in **Git Bash**. Tell your mentor before you start.
 
 **Facts checked on 24 November 2026** on aws.amazon.com and the AWS documentation. Versions are in [`VERSIONS.md`](../VERSIONS.md).
 
@@ -13,7 +15,7 @@ What the Free plan gives (aws.amazon.com/free and the Free Tier documentation, r
 - **$100 in credits** at sign-up, and up to **$100 more** for doing set-up activities. Creating a budget (Part 5) is one of them and earns $20.
 - The plan ends **6 months** after you open the account, or when the credits run out, whichever comes first. You are not charged on the Free plan; when it ends, AWS closes the account and keeps your data for 90 days unless you upgrade to the Paid plan.
 - It covers a selection of services, including EC2 `t3.micro`, which CloudNet uses. Credits pay for the load balancer, public addresses and endpoints too, so they run down while your network exists.
-- **A payment card.** Most new customers need none, but AWS may ask for one to check who you are. If it asks and you have no card that allows international payments, tell your mentor early: the centre provides one.
+- **A payment card.** Most new customers need none, but AWS may ask for one to check who you are. If it asks and you have no card that allows international payments, stop here and use the free path. Do not borrow a card.
 - Do not join AWS Organizations or upgrade to the Paid plan: either one ends the Free plan.
 
 Sign up at https://aws.amazon.com, choose the **Free plan**, and use an email address you read every day: the budget alarms go there.
@@ -46,6 +48,8 @@ From now on, sign in as the IAM user. Root stays locked away.
 - **OpenTofu**: `winget install --exact --id=OpenTofu.Tofu --version <version>`, with the version in `VERSIONS.md`. Open a new Git Bash and check `tofu version`.
 
 ### Sign in
+
+Did you set up the local cloud first? Then `~/.aws/config` already has profiles named `cloudnet` and `cloudnet-tofu` that point at `http://localhost:4566`. Run `tofu destroy` on the local cloud, then delete both profiles from the file before you go on: the names are the same, and a profile can point at one cloud only.
 
 `aws login` signs the CLI in through your browser with your console sign-in. It stores **temporary** credentials that refresh themselves for up to 12 hours, so no access key ever sits on your laptop. It needs AWS CLI 2.32 or newer. (`AdministratorAccess` includes the permission it needs.)
 

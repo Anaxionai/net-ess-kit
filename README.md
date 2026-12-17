@@ -1,7 +1,7 @@
 # NET-ESS course kit
 
 This is the course kit for **NET-ESS, Cloud & DevOps Networking Essentials**, a 9-week course.
-It holds what your tasks need beyond your own work: the laptop, containerlab and AWS set-up guides, the lab networks (a three-container app, office networks as code, five broken labs), the CloudNet app and OpenTofu skeleton, the Guided starters and the capstone briefs.
+It holds what your tasks need beyond your own work: the laptop, containerlab and local cloud set-up guides, the lab networks (a three-container app, office networks as code, five broken labs), the CloudNet app and OpenTofu skeleton, the Guided starters and the capstone briefs.
 Your task briefs link to files in this kit.
 
 ## Get the kit
@@ -40,7 +40,7 @@ If `git pull` says your local changes would be overwritten, run `git restore .` 
 | 1 | LP Launchpad | Your path to real websites, your home network mapped, one web visit in Wireshark, a ready laptop | `setup/windows.md`, `try-it.md` |
 | 2–3 | P1 LabNet | Linux and container networking: subnets, routes, ports, DNS, Docker networks, an nftables firewall, HTTPS | `labs/labnet/`, `starters/p01-labnet/` |
 | 4–5 | P2 OfficeLab | Two offices as code in containerlab: routing, OSPF, NAT, DHCP and DNS, a WireGuard VPN, zones, five broken labs | `setup/containerlab.md`, `labs/officelab/`, `labs/broken/`, `starters/p02-officelab/` |
-| 6–7 | P3 CloudNet | A VPC on AWS with OpenTofu, behind a load balancer with HTTPS, then torn down | `setup/aws.md`, `labs/cloudnet/`, `starters/p03-cloudnet/` |
+| 6–7 | P3 CloudNet | An AWS-style VPC with OpenTofu on a free local cloud, behind a load balancer with HTTPS, then torn down | `setup/local-cloud.md`, `labs/cloudnet/`, `starters/p03-cloudnet/` |
 | 8–9 | CP1, CP2 Capstone | A network for a real need: plan, build, test, survive a fault drill, defend | `capstone/` |
 
 ## What is in the kit
@@ -52,12 +52,13 @@ If `git pull` says your local changes would be overwritten, run `git restore .` 
 | `VERSIONS.md` | The version of every tool and image the course uses | the whole course |
 | `setup/windows.md` | Git Bash in VS Code, WSL 2 with Ubuntu, Docker Desktop, Wireshark and Npcap, and which terminal to use for what | LP |
 | `setup/containerlab.md` | The Containerlab WSL distro, the router image, a first two-node lab, and the advice for 8 GB laptops | P2, capstone |
-| `setup/aws.md` | The AWS Free plan account, MFA, an IAM user, `aws login`, the budget alarm first, and the teardown rule | P3, capstone |
+| `setup/local-cloud.md` | The free local cloud for P3: no account and no payment card. The tools, two CLI profiles, an admin user, the budget alarm and the daily rule | P3, capstone |
+| `setup/aws.md` | **Optional:** a real AWS Free plan account, MFA, an IAM user, `aws login`, the budget alarm first, and the teardown rule. AWS may ask for a payment card | P3, capstone |
 | `try-it.md` | Free sites: a subnet calculator, the root servers, Wireshark sample captures, Mermaid Live Editor, the AWS Pricing Calculator | learn cards |
 | `labs/labnet/` | P1's three-container app (web, api, db) on two Docker networks, and the firewall lab in `firewall/` | P1 |
 | `labs/officelab/` | The OfficeLab wiring: one office, then two offices, the router image and each router's `frr.conf` | P2 |
 | `labs/broken/` | Five broken labs, each with one fault to find | P2 |
-| `labs/cloudnet/` | The CloudNet app, its user-data scripts, and an OpenTofu skeleton with no network resources | P3 |
+| `labs/cloudnet/` | The CloudNet app, its user-data scripts, an OpenTofu skeleton with no network resources, and the local cloud (`local/`). `AWS-OPTIONAL.md` is the optional real-AWS path | P3 |
 | `starters/` | The Guided starters: half-done files for each project, for students on the Guided level | P1–P3 |
 | `capstone/` | How the capstone works, the plan template and three briefs | CP1, CP2 |
 
@@ -65,7 +66,8 @@ If `git pull` says your local changes would be overwritten, run `git restore .` 
 
 - **Capture and test only your own traffic, your own lab and your own cloud account.** Never scan, capture or probe a network or machine you do not own.
 - **No private key, password, token or state file in any committed file.** You make your own WireGuard keys; committed configs hold public keys only. The kit holds no keys.
-- **On AWS, the budget alarm comes first, and you destroy what you built at the end of every working day.**
+- **Every task can be passed free, with no account and no payment card.** A real AWS account is an optional extra.
+- **In the cloud, the budget alarm comes first, and you destroy what you built at the end of every working day.**
 
 ## Line endings
 
