@@ -9,7 +9,25 @@ You choose one of the three briefs in [`briefs/`](briefs/), or pitch your own ne
 | [`shop-cloud.md`](briefs/shop-cloud.md) | A small online shop on AWS: a public web tier and a private app tier | AWS |
 | [`centre-guest.md`](briefs/centre-guest.md) | A training centre with staff, guest and server zones | Lab |
 
-An own pitch needs at least three zones or tiers, at most five zones and two sites, and only tools the course taught. Your mentor decides on day 1.
+## Your own idea: the 11 rules
+
+You may build your own idea instead of a brief, if it keeps **all** of these rules:
+
+1. **You can say who it is for**, in one sentence.
+2. **It has 2 to 4 groups of users.** Say what each one must reach.
+3. **It has one hard rule that the access matrix can enforce and a test can try to break**, such as "visitors never reach the server zone".
+4. **At most 6 Must requirements.**
+5. **3 to 5 zones or tiers, on 1 or 2 sites.**
+6. **About 11 hours** for tasks 05 to 08.
+7. **Only the tools this course taught:** containerlab, FRR, nftables, WireGuard and dnsmasq, as in OfficeLab.
+8. **The free Lab route only.** No AWS, no paid service, and nothing that asks for a payment card.
+9. **Made-up names and addresses only.** Never the data or the real addresses of a network that exists.
+10. **Your own idea.** Not a copy of a course project (LabNet, OfficeLab, CloudNet) or of a tutorial.
+11. **Your mentor approves it in writing before task 05.**
+
+In `PLAN.md`, write "Own pitch" and fill in `## Own idea check`: the numbers 1 to 11, each with one sentence that shows how your idea meets the rule. Then show your mentor. They approve it with you, and you write `Approved by <name> on <date>` under `## Need`.
+
+**No approval by the end of day 1? Take a kit brief.** The briefs are already the right size, and you can still make one yours with your own users and stories. The briefs clinic-branches and centre-guest use the free Lab route; shop-cloud uses AWS, which needs a payment card.
 
 ## The plan is the specification
 
