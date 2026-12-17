@@ -1,4 +1,5 @@
-# AWS in Mumbai, signed in through the cloudnet-tofu profile (see setup/aws.md).
+# The AWS provider, region Mumbai. The cloudnet-tofu profile decides where its calls go:
+# the free local cloud (setup/local-cloud.md) or, as an optional extra, a real account (setup/aws.md).
 provider "aws" {
   region  = "ap-south-1"
   profile = "cloudnet-tofu"

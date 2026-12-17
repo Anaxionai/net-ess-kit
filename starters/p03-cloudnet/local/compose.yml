@@ -1,0 +1,25 @@
+# CloudNet's local cloud: Floci, a free AWS emulator, on http://localhost:4566.
+# No AWS account, no sign-up and no payment card. The keys are the fake pair "test" / "test".
+#
+#   docker compose up -d     start it
+#   docker compose ps        is it running?
+#   docker compose down      stop it; it forgets everything it held
+#
+# Floci answers the same API calls as AWS, so `aws` and `tofu` work unchanged. It runs each
+# server (EC2 instance) as a container, on a Docker network with your VPC's address range.
+# The image version is in the kit's VERSIONS.md.
+name: cloudnet-local
+
+services:
+  floci:
+    image: floci/floci:2.5.0
+    ports:
+      - "127.0.0.1:4566:4566"                      # only your own laptop can reach the local cloud
+    environment:
+      FLOCI_DEFAULT_REGION: ap-south-1
+      # Floci stores security groups and network ACLs, but it does not filter packets with them.
+      # Your rules file (app-nftables.conf) does that inside each app server, so the servers
+      # need the right to load firewall rules.
+      FLOCI_SERVICES_EC2_ALLOW_PRIVILEGED_INSTANCES: "true"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock  # Floci starts one container for each server

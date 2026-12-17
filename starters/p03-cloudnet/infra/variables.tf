@@ -7,9 +7,10 @@ variable "name" {
 }
 
 variable "instance_type" {
-  description = "EC2 type for the servers: t3.micro is on the Free plan's list"
+  description = "EC2 type for the servers: t3.micro is on the AWS Free plan's list"
   type        = string
   default     = "t3.micro"
 }
 
-# TODO(task 18): variable "site_name", your DuckDNS name, for the web server's site.
+# TODO(task 18): variable "site_name" for the web server's site: ":80" behind the tunnel
+#                (on the optional AWS path, your DuckDNS name).

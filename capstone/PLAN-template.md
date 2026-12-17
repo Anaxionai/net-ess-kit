@@ -69,7 +69,7 @@ flowchart LR
 | <Staff> | <10.20.10.0/24> | <10.20.10.1> | <254> | <12> | <30> | <DHCP .100–.199, servers static> |
 | <Spare, for a future zone> | <10.20.40.0/24> | — | <254> | 0 | — | not used yet |
 
-Ranges: RFC 1918 for a lab build, inside your VPC CIDR for AWS. No overlap between sites, the VPN and tiers. Checked with the subnet calculator in the kit's `try-it.md`.
+Ranges: RFC 1918 for a lab build, inside your VPC CIDR for a cloud build. No overlap between sites, the VPN and tiers. Checked with the subnet calculator in the kit's `try-it.md`.
 
 ## Access matrix
 
@@ -85,10 +85,10 @@ Mark with **(HR)** the rows that keep your own hard rule. Every pair of zones th
 
 ## Build route
 
-- **Route:** <Lab (containerlab) | AWS (OpenTofu)>
+- **Route:** <Lab (containerlab) | Cloud (OpenTofu on the local cloud)>
 - **Why:** <one reason>
 - **Where the code lives:** <`capstone/lab/<name>.clab.yml` and `capstone/lab/configs/` | `capstone/infra/`>
-- AWS only: I run `tofu destroy` at the end of every working day, and my budget alarm is set.
+- Cloud only: I run `tofu destroy` at the end of every working day.
 
 ## Test plan
 
@@ -104,7 +104,7 @@ One test per matrix row, from the row's source node, with a timeout. These becom
 
 **Lab:** ₹0. Laptop memory: <n> routers × about 90 MB + <n> hosts × about 3 MB = <total> MB.
 
-**AWS:** prices for Asia Pacific (Mumbai), read on <date> from <page>.
+**Cloud:** ₹0 on the local cloud. What the same network would cost on AWS: prices for Asia Pacific (Mumbai), read on <date> from <page>.
 
 | Item | Price per hour (USD) | Hours per day | Build days | Cost (USD) |
 |---|---|---|---|---|

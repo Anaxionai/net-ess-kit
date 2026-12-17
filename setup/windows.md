@@ -1,7 +1,7 @@
 # Set up your Windows laptop
 
 This guide sets up a Windows 11 laptop for NET-ESS. Do it in week 1 (the Launchpad), section by section, and run each check before you go on.
-P2 adds one more piece, the Containerlab distro ([`containerlab.md`](containerlab.md)), and P3 adds the AWS CLI and OpenTofu ([`aws.md`](aws.md)).
+P2 adds one more piece, the Containerlab distro ([`containerlab.md`](containerlab.md)), and P3 adds the AWS CLI and OpenTofu ([`local-cloud.md`](local-cloud.md)).
 
 The versions the course uses are in [`VERSIONS.md`](../VERSIONS.md).
 
