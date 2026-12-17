@@ -15,6 +15,22 @@ Copy this file into your task folder as `capstone/PLAN.md`. Keep every heading, 
 
 Approved by <mentor's name> on <date>
 
+## Own idea check
+
+<Only for your own idea. With a kit brief, delete this heading and its list. For each of the 11 rules in `capstone/README.md` of the course kit, write one sentence that shows how your idea meets it.>
+
+1. Who it is for: 
+2. The kinds of user: 
+3. The hard rule: 
+4. 6 Must at most: 
+5. The size (screens, features or zones): 
+6. The hours: 
+7. Only taught tools: 
+8. Free, no card: 
+9. Made-up data: 
+10. Not a copy: 
+11. The approval: 
+
 ## Requirements
 
 6 to 10 requirements. Each has one check that proves it. Mark at most 6 as **Must**; the rest are **Should**.
